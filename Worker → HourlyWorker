@@ -1,0 +1,77 @@
+#include <iostream>
+using namespace std;
+
+/* ===============================
+   Base Class : Worker
+   =============================== */
+class Worker {
+protected:
+    string employeeName;
+    int employeeId;
+    int age;
+    long long aadhar;
+
+public:
+    void getWorkerDetails() {
+        cout << "Enter Employee Name: ";
+        cin >> employeeName;
+        cout << "Enter Employee ID: ";
+        cin >> employeeId;
+        cout << "Enter Age: ";
+        cin >> age;
+        cout << "Enter Aadhar Number: ";
+        cin >> aadhar;
+    }
+
+    void displayWorkerDetails() {
+        cout << "\nEmployee Name: " << employeeName;
+        cout << "\nEmployee ID: " << employeeId;
+        cout << "\nAge: " << age;
+        cout << "\nAadhar Number: " << aadhar;
+    }
+};
+
+/* ===============================
+   Derived Class : HourlyWorker
+   =============================== */
+class HourlyWorker : public Worker {
+private:
+    int hoursWorked;
+    float wageRate;
+
+public:
+    void getHourlyDetails() {
+        cout << "Enter Hours Worked: ";
+        cin >> hoursWorked;
+        cout << "Enter Wage Rate (per hour): ";
+        cin >> wageRate;
+    }
+
+    void calculateSalary() {
+        float salary = hoursWorked * wageRate;
+        displayWorkerDetails();
+        cout << "\nSalary: Rs. " << salary << endl;
+        cout << "---------------------------\n";
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter Number of Employees: ";
+    cin >> n;
+
+    HourlyWorker emp[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter Details of Employee " << i + 1 << endl;
+        emp[i].getWorkerDetails();
+        emp[i].getHourlyDetails();
+    }
+
+    cout << "\n--- Employee Salary Details ---\n";
+    for (int i = 0; i < n; i++) {
+        emp[i].calculateSalary();
+    }
+
+    return 0;
+}
