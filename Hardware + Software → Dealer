@@ -1,0 +1,105 @@
+#include <iostream>
+using namespace std;
+
+/* ===============================
+   Class : Hardware
+   =============================== */
+class Hardware {
+protected:
+    int ram;
+    float monitorSize;
+    string processor;
+    float processorSpeed;
+
+public:
+    void getHardwareDetails() {
+        cout << "Enter RAM (GB): ";
+        cin >> ram;
+        cout << "Enter Monitor Size (inches): ";
+        cin >> monitorSize;
+        cout << "Enter Processor Name: ";
+        cin >> processor;
+        cout << "Enter Processor Speed (GHz): ";
+        cin >> processorSpeed;
+    }
+
+    void displayHardwareDetails() {
+        cout << "\nRAM: " << ram << " GB";
+        cout << "\nMonitor Size: " << monitorSize << " inches";
+        cout << "\nProcessor: " << processor;
+        cout << "\nProcessor Speed: " << processorSpeed << " GHz";
+    }
+};
+
+/* ===============================
+   Class : Software
+   =============================== */
+class Software {
+protected:
+    string applicationSoftware[3];
+    string systemSoftware[4];
+
+public:
+    void getSoftwareDetails() {
+        cout << "\nEnter 3 Application Software:\n";
+        for (int i = 0; i < 3; i++)
+            cin >> applicationSoftware[i];
+
+        cout << "Enter 4 System Software:\n";
+        for (int i = 0; i < 4; i++)
+            cin >> systemSoftware[i];
+    }
+
+    void displaySoftwareDetails() {
+        cout << "\nApplication Software: ";
+        for (int i = 0; i < 3; i++)
+            cout << applicationSoftware[i] << " ";
+
+        cout << "\nSystem Software: ";
+        for (int i = 0; i < 4; i++)
+            cout << systemSoftware[i] << " ";
+    }
+};
+
+/* ===============================
+   Derived Class : Dealer
+   =============================== */
+class Dealer : public Hardware, public Software {
+private:
+    float commission;
+
+public:
+    void getDealerDetails() {
+        getHardwareDetails();
+        getSoftwareDetails();
+        cout << "Enter Dealer Commission (%): ";
+        cin >> commission;
+    }
+
+    void displayDealerDetails() {
+        displayHardwareDetails();
+        displaySoftwareDetails();
+        cout << "\nDealer Commission: " << commission << "%";
+        cout << "\n-----------------------------\n";
+    }
+};
+
+int main() {
+    int n;
+    cout << "Enter Number of Dealers: ";
+    cin >> n;
+
+    Dealer d[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nEnter Dealer " << i + 1 << " Details:\n";
+        d[i].getDealerDetails();
+    }
+
+    cout << "\n--- Dealer Information ---\n";
+    for (int i = 0; i < n; i++) {
+        d[i].displayDealerDetails();
+    }
+
+    return 0;
+}
