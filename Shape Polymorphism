@@ -1,0 +1,113 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+#define PI 3.14
+
+/* ===============================
+   Abstract Class : Shape
+   =============================== */
+class Shape {
+public:
+    virtual void calculate_area() = 0;
+    virtual void calculate_circumference() = 0;
+};
+
+/* ===============================
+   Square Class
+   =============================== */
+class Square : public Shape {
+    float a;
+public:
+    Square(float x) { a = x; }
+
+    void calculate_area() {
+        cout << "Square Area: " << a * a << endl;
+    }
+
+    void calculate_circumference() {
+        cout << "Square Circumference: " << 4 * a << endl;
+    }
+};
+
+/* ===============================
+   Rectangle Class
+   =============================== */
+class Rectangle : public Shape {
+    float a, b;
+public:
+    Rectangle(float x, float y) { a = x; b = y; }
+
+    void calculate_area() {
+        cout << "Rectangle Area: " << a * b << endl;
+    }
+
+    void calculate_circumference() {
+        cout << "Rectangle Circumference: " << 2 * (a + b) << endl;
+    }
+};
+
+/* ===============================
+   Circle Class
+   =============================== */
+class Circle : public Shape {
+    float r;
+public:
+    Circle(float x) { r = x; }
+
+    void calculate_area() {
+        cout << "Circle Area: " << PI * r * r << endl;
+    }
+
+    void calculate_circumference() {
+        cout << "Circle Circumference: " << 2 * PI * r << endl;
+    }
+};
+
+/* ===============================
+   Triangle Class
+   =============================== */
+class Triangle : public Shape {
+    float a, b, c;
+public:
+    Triangle(float x, float y, float z) {
+        a = x; b = y; c = z;
+    }
+
+    void calculate_area() {
+        float s = (a + b + c) / 2;
+        cout << "Triangle Area: "
+             << sqrt(s * (s - a) * (s - b) * (s - c)) << endl;
+    }
+
+    void calculate_circumference() {
+        cout << "Triangle Circumference: " << a + b + c << endl;
+    }
+};
+
+int main() {
+    Shape* shape;
+
+    Square sq(5);
+    Rectangle rect(4, 6);
+    Circle cir(3);
+    Triangle tri(3, 4, 5);
+
+    shape = &sq;
+    shape->calculate_area();
+    shape->calculate_circumference();
+
+    shape = &rect;
+    shape->calculate_area();
+    shape->calculate_circumference();
+
+    shape = &cir;
+    shape->calculate_area();
+    shape->calculate_circumference();
+
+    shape = &tri;
+    shape->calculate_area();
+    shape->calculate_circumference();
+
+    return 0;
+}
